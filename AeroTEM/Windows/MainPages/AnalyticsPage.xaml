@@ -1,0 +1,102 @@
+﻿<Page x:Class="AeroTEM.Windows.MainPages.AnalyticsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Аналитика" Background="White">
+    <Grid Margin="15">
+        <TabControl>
+            <!-- Карта качества данных -->
+            <TabItem Header="Карта качества данных">
+                <DockPanel Margin="10">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="Проект:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <ComboBox x:Name="cmbProject" Width="200" Height="25"/>
+                        <Button Content="Показать" Width="75" Height="25" Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <Grid>
+                        <!-- Упрощённая карта: Canvas с точками (имитация) -->
+                        <Border Background="#F0F0F0" BorderBrush="#ABADB3" BorderThickness="1">
+                            <Canvas x:Name="mapCanvas" Width="800" Height="500"/>
+                        </Border>
+                        <!-- Легенда -->
+                        <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10">
+                            <CheckBox Content="Линии" IsChecked="True"/>
+                            <CheckBox Content="Точки качества &gt;7" Foreground="Green"/>
+                            <CheckBox Content="Точки 4-7" Foreground="Goldenrod"/>
+                            <CheckBox Content="Точки &lt;4" Foreground="Red"/>
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Отчёты по проекту -->
+            <TabItem Header="Отчёты по проекту">
+                <ScrollViewer Margin="10">
+                    <StackPanel>
+                        <GroupBox Header="Общая статистика" Padding="10" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="Процент выполнения: 87%"/>
+                                <ProgressBar Value="87" Height="20" Margin="0,5"/>
+                                <TextBlock Text="Распределение качества:" Margin="0,10,0,5"/>
+                                <UniformGrid Rows="1" Height="25">
+                                    <Border Background="Green" Width="Auto" ToolTip="Качество больше 7"/>
+                                    <Border Background="YellowGreen" Width="Auto" ToolTip="4-7"/>
+                                    <Border Background="Red" Width="Auto" ToolTip="меньше 4"/>
+                                </UniformGrid>
+                                <TextBlock Text="Высокое: 65%   Среднее: 25%   Низкое: 10%"/>
+                            </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="Использование оборудования" Padding="10" Margin="0,0,0,10">
+                            <DataGrid AutoGenerateColumns="False" BorderBrush="#ABADB3" Height="120">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Комплект" Width="150"/>
+                                    <DataGridTextColumn Header="Налёт (часов)" Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                        <GroupBox Header="Калибровки" Padding="10">
+                            <DataGrid AutoGenerateColumns="False" BorderBrush="#ABADB3" Height="120">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Устройство" Width="120"/>
+                                    <DataGridTextColumn Header="Тип" Width="80"/>
+                                    <DataGridTextColumn Header="Дата калибровки" Width="120"/>
+                                    <DataGridTextColumn Header="Статус" Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                        <Button Content="Экспорт отчёта (PDF)" Width="150" Height="25" Margin="0,10,0,0" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Сравнение проектов -->
+            <TabItem Header="Сравнение проектов">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Grid.Column="0" Header="Проект А">
+                        <StackPanel Margin="5">
+                            <ComboBox x:Name="cmbProjectA" Height="25" Margin="0,5"/>
+                            <TextBlock Text="Бюджет: ..."/>
+                            <TextBlock Text="Длительность: ..."/>
+                            <TextBlock Text="Линий: ..."/>
+                            <TextBlock Text="Среднее качество: ..."/>
+                        </StackPanel>
+                    </GroupBox>
+                    <TextBlock Grid.Column="1" Text="VS" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0"/>
+                    <GroupBox Grid.Column="2" Header="Проект Б">
+                        <StackPanel Margin="5">
+                            <ComboBox x:Name="cmbProjectB" Height="25" Margin="0,5"/>
+                            <TextBlock Text="Бюджет: ..."/>
+                            <TextBlock Text="Длительность: ..."/>
+                            <TextBlock Text="Линий: ..."/>
+                            <TextBlock Text="Среднее качество: ..."/>
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>

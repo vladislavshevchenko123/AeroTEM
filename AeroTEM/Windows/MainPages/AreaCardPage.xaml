@@ -1,0 +1,71 @@
+﻿<Page x:Class="AeroTEM.Windows.MainPages.AreaCardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Карточка области" Background="White">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Название:" Margin="0,5" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtAreaName" Height="25" Margin="0,5"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="Клиент:" Margin="0,5" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="0" Grid.Column="3" x:Name="txtClient" Height="25" Margin="0,5"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Площадь:" Margin="0,5" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtAreaArea" Height="25" Margin="0,5"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="Дата начала:" Margin="0,5" VerticalAlignment="Center"/>
+            <DatePicker Grid.Row="1" Grid.Column="3" x:Name="dpStart" Height="25" Margin="0,5"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Статус:" Margin="0,5" VerticalAlignment="Center"/>
+            <ComboBox Grid.Row="2" Grid.Column="1" x:Name="cmbStatus" Height="25" Margin="0,5"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Примечания:" Margin="0,5" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" x:Name="txtNotes" Height="50" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,5"/>
+        </Grid>
+
+        <!-- Граница: список точек -->
+        <GroupBox Grid.Row="1" Header="Граница области (PointList)" Margin="0,10,0,0" Padding="10">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5">
+                    <Button Content="Добавить точку" Width="110" Height="25" Click="AddPoint_Click"/>
+                    <Button Content="Удалить" Width="75" Height="25" Margin="5,0,0,0" Click="RemovePoint_Click"/>
+                    <Button Content="Импорт CSV" Width="100" Height="25" Margin="20,0,0,0" Click="ImportPoints_Click"/>
+                    <Button Content="Очистить" Width="75" Height="25" Margin="5,0,0,0" Click="ClearPoints_Click"/>
+                </StackPanel>
+                <DataGrid x:Name="dgPoints" AutoGenerateColumns="False" BorderBrush="#ABADB3" Height="200">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="X" Binding="{Binding X}" Width="100"/>
+                        <DataGridTextColumn Header="Y" Binding="{Binding Y}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </GroupBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Сгенерировать профили" Width="150" Height="25" Margin="0,0,10,0" Click="GenerateLines_Click"/>
+            <Button Content="Сохранить" Width="75" Height="25" Margin="0,0,10,0" IsDefault="True" Click="Save_Click"/>
+            <Button Content="Назад" Width="75" Height="25" Click="Back_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

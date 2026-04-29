@@ -1,0 +1,42 @@
+﻿<Page x:Class="AeroTEM.Windows.MainPages.AdminAccessPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Управление доступом" Background="White">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Grid.Column="0" Header="Пользователь" Padding="5" Margin="0,0,10,0">
+                <ComboBox x:Name="cmbUser" Width="200" Height="25"/>
+            </GroupBox>
+            <GroupBox Grid.Column="1" Header="Права" Padding="5">
+                <StackPanel Orientation="Horizontal">
+                    <CheckBox Content="Проекты" IsChecked="True" Margin="5"/>
+                    <CheckBox Content="Области" Margin="5"/>
+                    <Button Content="Применить" Width="75" Height="25" Margin="10,0,0,0"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <!-- Дерево проектов/областей -->
+        <TreeView Grid.Row="1" x:Name="treeAccess" BorderBrush="#ABADB3" Margin="0,0,0,10">
+            <TreeViewItem Header="Проекты">
+                <!-- Заполняется программно -->
+            </TreeViewItem>
+        </TreeView>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Назначить выбранные" Width="140" Height="25" Margin="0,0,10,0"/>
+            <Button Content="Снять доступ" Width="110" Height="25"/>
+        </StackPanel>
+    </Grid>
+</Page>

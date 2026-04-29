@@ -1,0 +1,98 @@
+﻿<Window x:Class="AeroTEM.Windows.UserEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование пользователя" Width="550" Height="450"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        Background="#F0F0F0">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Вкладки -->
+        <TabControl Grid.Row="0" Grid.RowSpan="2" Margin="0,0,0,10">
+            <!-- Основная информация -->
+            <TabItem Header="Основное">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Логин:" Margin="0,5" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtLogin" Height="25" Margin="0,5"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="ФИО:" Margin="0,5" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtFullName" Height="25" Margin="0,5"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Должность:" Margin="0,5" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtPosition" Height="25" Margin="0,5"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Email:" Margin="0,5" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtEmail" Height="25" Margin="0,5"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Регистрация:" Margin="0,5" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="4" Grid.Column="1" x:Name="txtRegDate" Height="25" Margin="0,5" IsReadOnly="True"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Роль:" Margin="0,5" VerticalAlignment="Center"/>
+                    <ComboBox Grid.Row="5" Grid.Column="1" x:Name="cmbRole" Height="25" Margin="0,5"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Статус:" Margin="0,5" VerticalAlignment="Center"/>
+                    <ComboBox Grid.Row="6" Grid.Column="1" x:Name="cmbStatus" Height="25" Margin="0,5"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Доступ к областям -->
+            <TabItem Header="Доступ к областям">
+                <DockPanel Margin="10">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5">
+                        <Button Content="Добавить область" Width="110" Height="25" Click="AddAreaAccess_Click"/>
+                        <Button Content="Удалить" Width="75" Height="25" Margin="5,0,0,0" Click="RemoveAreaAccess_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="dgAreaAccess" AutoGenerateColumns="False" BorderBrush="#ABADB3" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID области" Binding="{Binding AreaID}" Width="80"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding AreaName}" Width="*"/>
+                            <DataGridTextColumn Header="Проект" Binding="{Binding ProjectName}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Доступ к проектам -->
+            <TabItem Header="Доступ к проектам">
+                <DockPanel Margin="10">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5">
+                        <Button Content="Добавить проект" Width="110" Height="25" Click="AddProjectAccess_Click"/>
+                        <Button Content="Удалить" Width="75" Height="25" Margin="5,0,0,0" Click="RemoveProjectAccess_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="dgProjectAccess" AutoGenerateColumns="False" BorderBrush="#ABADB3" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID проекта" Binding="{Binding ProjectID}" Width="80"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding ProjectName}" Width="*"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Сменить пароль" Width="120" Height="25" Margin="0,0,10,0" Click="ChangePassword_Click"/>
+            <Button Content="Сохранить" Width="75" Height="25" Margin="0,0,10,0" IsDefault="True" Click="Save_Click"/>
+            <Button Content="Отмена" Width="75" Height="25" IsCancel="True" Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

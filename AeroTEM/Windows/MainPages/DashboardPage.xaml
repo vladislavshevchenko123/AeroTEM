@@ -1,0 +1,78 @@
+﻿<Page x:Class="AeroTEM.Windows.MainPages.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Дашборд"
+      Background="White">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Приветствие и имя пользователя -->
+        <TextBlock Grid.Row="0" Text="Добро пожаловать, [ФИО]" 
+                   FontWeight="Bold" FontSize="12pt" Margin="0,0,0,10"/>
+
+        <!-- Основная сетка виджетов -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Виджет: Активные проекты -->
+            <GroupBox Grid.Row="0" Grid.Column="0" Header="Активные проекты" 
+                      Margin="5" Padding="10" Height="120">
+                <StackPanel>
+                    <TextBlock Text="Проектов в работе: 4" FontWeight="Bold"/>
+                    <TextBlock Text="Полевые работы: 2"/>
+                    <TextBlock Text="Обработка: 2"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Виджет: Выполненные измерения за неделю -->
+            <GroupBox Grid.Row="0" Grid.Column="1" Header="Измерения за неделю" 
+                      Margin="5" Padding="10" Height="120">
+                <StackPanel>
+                    <TextBlock Text="Всего: 148" FontWeight="Bold"/>
+                    <TextBlock Text="Принято: 132"/>
+                    <TextBlock Text="Брак: 16"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Виджет: Последние 5 точек с низким качеством -->
+            <GroupBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" 
+                      Header="Последние измерения с качеством меньше 5" 
+                      Margin="5" Padding="10" Height="150">
+                <DataGrid AutoGenerateColumns="False" BorderBrush="#ABADB3" 
+                          IsReadOnly="True" HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Линия" Width="100" Binding="{Binding LineName}"/>
+                        <DataGridTextColumn Header="Точка" Width="60" Binding="{Binding PointNumber}"/>
+                        <DataGridTextColumn Header="Качество" Width="80" Binding="{Binding DataQuality}"/>
+                        <DataGridTextColumn Header="Время" Width="120" Binding="{Binding Time}"/>
+                        <DataGridTextColumn Header="Статус" Width="*" Binding="{Binding Status}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+
+            <!-- Виджет: Мини‑карта (можно имитировать) -->
+            <GroupBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" 
+                      Header="Обзорная карта (последние области)" 
+                      Margin="5" Padding="10" Height="200">
+                <!-- Здесь можно вставить элемент Image с простым Placeholder -->
+                <Border Background="#E0E0E0" BorderBrush="#ABADB3" BorderThickness="1">
+                    <TextBlock Text="(карта активных областей)" 
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Foreground="Gray"/>
+                </Border>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Page>
